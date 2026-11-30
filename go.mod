@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/alecthomas/kong v1.17.0
-	github.com/dl-alexandre/cli-tools v0.0.1
+	github.com/dl-alexandre/cli-tools v0.1.0
 	github.com/go-resty/resty/v2 v2.17.2
 	github.com/mattn/go-isatty v0.0.24
 	github.com/rodaine/table v1.4.1
