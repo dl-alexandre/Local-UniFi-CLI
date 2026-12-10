@@ -31,7 +31,7 @@ func (c *UpdateCheckCmd) Run(globals *Globals) error {
 		return err
 	}
 
-	return update.DisplayUpdate(info, BinaryName, c.Format)
+	return update.DisplayUpdate(info, BinaryName, c.Format, checker.Config.InstallCommand)
 }
 
 // AutoUpdateCheck performs a background update check (for use at startup)
