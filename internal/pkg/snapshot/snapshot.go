@@ -127,7 +127,7 @@ func Write(path string, s Snapshot) error {
 		return fmt.Errorf("create snapshot file: %w", err)
 	}
 	tmpName := tmp.Name()
-	defer os.Remove(tmpName)
+	defer func() { _ = os.Remove(tmpName) }()
 	if err := tmp.Chmod(0o600); err != nil {
 		_ = tmp.Close()
 		return fmt.Errorf("set snapshot file permissions: %w", err)
@@ -154,7 +154,7 @@ func Read(path string) (Snapshot, error) {
 	if err != nil {
 		return Snapshot{}, fmt.Errorf("open snapshot: %w", err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	decoder := json.NewDecoder(io.LimitReader(file, 32<<20))
 	var s Snapshot
