@@ -5,9 +5,9 @@ import (
 	"time"
 
 	updater "github.com/dl-alexandre/Local-UniFi-CLI/internal/cli"
-	fleetcmd "github.com/dl-alexandre/Local-UniFi-CLI/internal/fleetcmd"
 	"github.com/dl-alexandre/Local-UniFi-CLI/internal/pkg/cli"
 	"github.com/dl-alexandre/cli-tools/cache"
+	fleetcmd "github.com/dl-alexandre/cli-tools/command"
 	cliver "github.com/dl-alexandre/cli-tools/version"
 )
 
