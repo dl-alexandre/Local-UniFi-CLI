@@ -1,6 +1,7 @@
 package cli
 
 import (
+	fleetcmd "github.com/dl-alexandre/Local-UniFi-CLI/internal/fleetcmd"
 	"github.com/dl-alexandre/cli-tools/update"
 )
 
@@ -37,6 +38,10 @@ func (c *UpdateCheckCmd) Run(globals *Globals) error {
 // AutoUpdateCheck performs a background update check (for use at startup)
 // It returns immediately and doesn't block
 func AutoUpdateCheck(cacheInstance interface{}) {
+	if !fleetcmd.AllowNotice() {
+		return
+	}
+
 	checker := update.New(update.Config{
 		CurrentVersion: Version,
 		BinaryName:     BinaryName,

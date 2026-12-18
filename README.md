@@ -183,6 +183,27 @@ unifi networks list                    # Use first available site
 unifi networks list --site <site-id>   # Specific site
 ```
 
+### `unifi config snapshot` and `unifi config diff`
+Save a site configuration snapshot, then compare two saved snapshots without contacting the controller.
+
+```bash
+unifi config snapshot --site default --output ./office-before.json
+unifi config snapshot --site default --output ./office-after.json
+unifi config diff ./office-before.json ./office-after.json
+unifi config diff ./office-before.json ./office-after.json --format json
+```
+
+Snapshots include networks, wireless LAN settings, and firewall rules. Files are written with owner-only permissions (`0600`). WLAN passphrases and unfiltered API responses are excluded. The diff reports changed field names, not old or new values; WLAN passphrase changes cannot be detected because passphrases are not captured. `config diff` is offline and does not require controller credentials.
+
+### `unifi health report`
+Report site subsystem health and device status. The report contains counts and device names/models, and omits client identities and device MAC/IP addresses.
+
+```bash
+unifi health report                 # First available site
+unifi health report default         # Site ID or name
+unifi health report default --format json
+```
+
 ### `unifi networks create <name>`
 Create a new network/VLAN.
 
@@ -306,21 +327,21 @@ Create a new local UniFi user.
 
 ```bash
 # Create a readonly user
-unifi users create "John Doe" --username johndoe --email john@example.com --password securepass123
+unifi users create "John Doe" --user johndoe --email john@example.com --user-password "$NEW_USER_PASSWORD"
 
 # Create an admin user
-unifi users create "Admin User" --username admin2 --email admin2@example.com --password adminpass123 --admin
+unifi users create "Admin User" --user admin2 --email admin2@example.com --user-password "$NEW_USER_PASSWORD" --is-admin
 
 # Create a user with specific role
-unifi users create "Viewer" --username viewer --password viewpass123 --role readonly
+unifi users create "Viewer" --user viewer --user-password "$NEW_USER_PASSWORD" --role readonly
 ```
 
 **Options:**
-- `--username`: Username for login (required)
+- `--user`: Username for login (required)
 - `--email`: Email address (optional)
-- `--password`: Password for the user (required)
+- `--user-password`: Password for the user (required)
 - `--role`: User role - `admin` or `readonly` (default: readonly)
-- `--admin`: Grant admin privileges (sets role to admin)
+- `--is-admin`: Grant admin privileges (sets role to admin)
 
 ### `unifi users delete <username-or-id>`
 Delete a local UniFi user. You can specify either the username or the user ID.
@@ -344,10 +365,10 @@ Set a new password for an existing user.
 
 ```bash
 # Set password by username
-unifi users set-password johndoe --new-password newsecurepass123
+unifi users set-password johndoe --new-password new"$NEW_USER_PASSWORD"
 
 # Set password by user ID
-unifi users set-password 507f1f77bcf86cd799439011 --new-password newsecurepass123
+unifi users set-password 507f1f77bcf86cd799439011 --new-password new"$NEW_USER_PASSWORD"
 ```
 
 **Options:**
@@ -563,14 +584,14 @@ Create a new firewall rule.
 
 ```bash
 # Allow SSH access from WAN
-unifi firewall create "Allow SSH" --action accept --protocol tcp --dst-port 22 --ruleset WAN_IN
+unifi firewall create "Allow SSH" --action accept --protocol tcp --dst-port 22 --rule-set WAN_IN
 
 # Block guest network from accessing LAN
-unifi firewall create "Block Guest to LAN" --action drop --src-address 192.168.10.0/24 --dst-address 192.168.1.0/24 --ruleset GUEST_IN
+unifi firewall create "Block Guest to LAN" --action drop --src-address 192.168.10.0/24 --dst-address 192.168.1.0/24 --rule-set GUEST_IN
 
 # Allow HTTP/HTTPS from anywhere
-unifi firewall create "Allow HTTP" --action accept --protocol tcp --dst-port 80 --ruleset WAN_IN
-unifi firewall create "Allow HTTPS" --action accept --protocol tcp --dst-port 443 --ruleset WAN_IN
+unifi firewall create "Allow HTTP" --action accept --protocol tcp --dst-port 80 --rule-set WAN_IN
+unifi firewall create "Allow HTTPS" --action accept --protocol tcp --dst-port 443 --rule-set WAN_IN
 ```
 
 **Options:**
@@ -579,7 +600,7 @@ unifi firewall create "Allow HTTPS" --action accept --protocol tcp --dst-port 44
 - `--src-address`: Source address in CIDR notation (e.g., `192.168.1.0/24`)
 - `--dst-address`: Destination address in CIDR notation (e.g., `0.0.0.0/0`)
 - `--dst-port`: Destination port (e.g., `80`, `443`, `22`)
-- `--ruleset`: Rule set - `WAN_IN`, `WAN_OUT`, `LAN_IN`, `LAN_OUT`, `GUEST_IN` (default: LAN_IN)
+- `--rule-set`: Rule set - `WAN_IN`, `WAN_OUT`, `LAN_IN`, `LAN_OUT`, `GUEST_IN` (default: LAN_IN)
 - `--logging`: Enable logging for this rule
 - `--description`: Rule description
 
