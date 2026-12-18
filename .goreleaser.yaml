@@ -30,6 +30,9 @@ builds:
       - -X github.com/dl-alexandre/cli-tools/version.Version={{.Version}}
       - -X github.com/dl-alexandre/cli-tools/version.GitCommit={{.Commit}}
       - -X github.com/dl-alexandre/cli-tools/version.BuildTime={{.Date}}
+      - -X main.version={{.Version}}
+      - -X main.gitCommit={{.Commit}}
+      - -X main.buildTime={{.Date}}
     flags:
       - -trimpath
 
