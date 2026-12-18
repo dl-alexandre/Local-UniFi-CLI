@@ -26,6 +26,8 @@ type CLI struct {
 	Globals
 
 	Init        InitCmd        `cmd:"" help:"Interactive configuration setup"`
+	Config      ConfigCmd      `cmd:"" help:"Capture and compare configuration snapshots"`
+	Health      HealthCmd      `cmd:"" help:"Report controller and network health"`
 	Ping        PingCmd        `cmd:"" help:"Test connectivity to controller"`
 	Sites       SitesCmd       `cmd:"" help:"Manage sites"`
 	Networks    NetworksCmd    `cmd:"" help:"Manage networks/VLANs"`
